@@ -1,0 +1,77 @@
+{
+  "config": {
+    "abort": {
+      "no_protect": "Set up the UniFi Protect integration first. Quiet Streams works with its cameras."
+    },
+    "step": {
+      "user": {
+        "title": "Quiet Streams",
+        "description": "Camera streams are opened when someone watches and closed again afterwards.",
+        "data": {
+          "keep_open": "Cameras to keep open",
+          "hide_repairs": "Hide the repair notes about closed streams",
+          "close_others": "Also close streams that something else opened"
+        },
+        "data_description": {
+          "keep_open": "These always stream, for example for a recorder that uses Home Assistant.",
+          "hide_repairs": "UniFi Protect reports every camera without an open stream. Here that is on purpose.",
+          "close_others": "Leave this off if another program, such as Frigate, Scrypted or HomeKit, uses the camera streams. It would lose its picture."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Quiet Streams",
+        "data": {
+          "keep_open": "Cameras to keep open",
+          "hide_repairs": "Hide the repair notes about closed streams",
+          "close_others": "Also close streams that something else opened"
+        },
+        "data_description": {
+          "keep_open": "These always stream, for example for a recorder that uses Home Assistant.",
+          "hide_repairs": "UniFi Protect reports every camera without an open stream. Here that is on purpose.",
+          "close_others": "Leave this off if another program, such as Frigate, Scrypted or HomeKit, uses the camera streams. It would lose its picture."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "open_streams": {
+        "name": "Open camera streams",
+        "unit_of_measurement": "streams"
+      }
+    }
+  },
+  "selector": {
+    "quality": {
+      "options": {
+        "high": "High",
+        "medium": "Medium",
+        "low": "Low"
+      }
+    }
+  },
+  "services": {
+    "open": {
+      "name": "Open a stream",
+      "description": "Opens camera streams for some minutes, for example before an automation records a clip.",
+      "fields": {
+        "entity_id": {
+          "name": "Cameras",
+          "description": "UniFi Protect cameras to open."
+        },
+        "minutes": {
+          "name": "Minutes",
+          "description": "How long they stay open."
+        },
+        "quality": {
+          "name": "Quality",
+          "description": "Leave empty for the quality that the camera entity uses."
+        }
+      }
+    }
+  }
+}
