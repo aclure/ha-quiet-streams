@@ -1,0 +1,14 @@
+{
+  "entity": {
+    "sensor": {
+      "open_streams": {
+        "default": "mdi:cctv"
+      }
+    }
+  },
+  "services": {
+    "open": {
+      "service": "mdi:play-network"
+    }
+  }
+}
